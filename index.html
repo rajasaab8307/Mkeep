@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mann Kepp</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+        }
+
+        :root {
+            --primary-color: #ffcc00;
+            --note-yellow: #fff475;
+            --note-green: #ccff90;
+            --note-blue: #a7ffeb;
+            --note-pink: #fdcfe8;
+            --note-purple: #d7aefb;
+            --note-gray: #e8eaed;
+            --dark-gray: #5f6368;
+            --light-gray: #f1f3f4;
+            --border-color: #dadce0;
+        }
+
+        body {
+            background-color: #fff;
+            color: #202124;
+            line-height: 1.5;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header Styles */
+        header {
+            display: flex;
+            align-items: center;
+            padding: 10px 24px;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            background-color: white;
+            z-index: 100;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 200px;
+        }
+
+        .logo-icon {
+            color: var(--primary-color);
+            font-size: 32px;
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 400;
+            color: #5f6368;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 720px;
+            margin: 0 32px;
+            position: relative;
+        }
+
+        .search-container {
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon {
+            color: var(--dark-gray);
+            margin-right: 12px;
+        }
+
+        .search-input {
+            background: transparent;
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 16px;
+            color: #202124;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .icon-button {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--dark-gray);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+
+        .icon-button:hover {
+            background-color: rgba(0,0,0,0.05);
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #4285f4;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            padding: 16px 0;
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 24px;
+            margin: 4px 12px;
+            border-radius: 0 20px 20px 0;
+            cursor: pointer;
+            color: #202124;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .sidebar-item:hover {
+            background-color: rgba(0,0,0,0.05);
+        }
+
+        .sidebar-item.active {
+            background-color: #feefc3;
+        }
+
+        .sidebar-item i {
+            margin-right: 16px;
+            font-size: 18px;
+            color: var(--dark-gray);
+        }
+
+        .sidebar-item.active i {
+            color: #202124;
+        }
+
+        /* Notes Section */
+        .notes-section {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+            background-color: #fff;
+        }
+
+        /* Note Input */
+        .note-input-container {
+            max-width: 600px;
+            margin: 0 auto 32px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .note-input {
+            padding: 12px 16px;
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            resize: none;
+            min-height: 46px;
+            max-height: 200px;
+            background-color: transparent;
+        }
+
+        .note-input-title {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            display: none;
+        }
+
+        .note-input-footer {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .note-input-footer.active {
+            display: flex;
+        }
+
+        .note-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .color-picker {
+            display: flex;
+            gap: 4px;
+        }
+
+        .color-option {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .color-option:hover {
+            border-color: rgba(0,0,0,0.2);
+        }
+
+        .color-option.active {
+            border-color: #202124;
+        }
+
+        .note-submit {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .note-submit:hover {
+            background-color: #f2b600;
+        }
+
+        /* Notes Grid */
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .note {
+            border-radius: 8px;
+            padding: 16px;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            transition: box-shadow 0.2s, transform 0.2s;
+            position: relative;
+        }
+
+        .note:hover {
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transform: translateY(-2px);
+        }
+
+        .note-title {
+            font-weight: 500;
+            margin-bottom: 8px;
+            word-break: break-word;
+        }
+
+        .note-content {
+            flex: 1;
+            word-break: break-word;
+            white-space: pre-line;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .note-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .note-date {
+            font-size: 12px;
+            color: var(--dark-gray);
+        }
+
+        .note-actions-menu {
+            display: flex;
+            gap: 8px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .note:hover .note-actions-menu {
+            opacity: 1;
+        }
+
+        .note-action-btn {
+            background: none;
+            border: none;
+            color: var(--dark-gray);
+            cursor: pointer;
+            font-size: 16px;
+            padding: 4px;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .note-action-btn:hover {
+            background-color: rgba(0,0,0,0.05);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--dark-gray);
+        }
+
+        .empty-state i {
+            font-size: 72px;
+            margin-bottom: 16px;
+            color: var(--border-color);
+        }
+
+        .empty-state h3 {
+            font-weight: 400;
+            margin-bottom: 8px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 80px;
+            }
+            
+            .sidebar-item span {
+                display: none;
+            }
+            
+            .sidebar-item {
+                justify-content: center;
+                padding: 16px 0;
+                margin: 4px 0;
+                border-radius: 50%;
+                width: 56px;
+                height: 56px;
+            }
+            
+            .sidebar-item i {
+                margin: 0;
+            }
+            
+            .search-bar {
+                margin: 0 16px;
+            }
+            
+            .notes-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .notes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo-text {
+                display: none;
+            }
+            
+            .user-actions {
+                gap: 8px;
+            }
+        }
+
+        /* Modal for editing notes */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-weight: 500;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--dark-gray);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .modal-close:hover {
+            background-color: rgba(0,0,0,0.05);
+        }
+
+        .modal-body {
+            padding: 16px;
+        }
+
+        .modal-input {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            margin-bottom: 16px;
+            padding: 8px 0;
+            background-color: transparent;
+        }
+
+        .modal-input.title {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .modal-footer {
+            padding: 16px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 16px;
+            color: var(--dark-gray);
+            font-size: 14px;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-sticky-note logo-icon"></i>
+                <span class="logo-text">Mann Keep</span>
+            </div>
+            
+            <div class="search-bar">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search notes...">
+                </div>
+            </div>
+            
+            <div class="user-actions">
+                <button class="icon-button" id="refreshBtn">
+                    <i class="fas fa-refresh"></i>
+                </button>
+                <button class="icon-button" id="settingsBtn">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <div class="user-avatar">U</div>
+            </div>
+        </header>
+        
+        <main>
+            <nav class="sidebar">
+                <a href="#" class="sidebar-item active" data-section="notes">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Notes</span>
+                </a>
+                <a href="#" class="sidebar-item" data-section="reminders">
+                    <i class="fas fa-bell"></i>
+                    <span>Reminders</span>
+                </a>
+                <a href="#" class="sidebar-item" data-section="labels">
+                    <i class="fas fa-pencil-alt"></i>
+                    <span>Edit Labels</span>
+                </a>
+                <a href="#" class="sidebar-item" data-section="archive">
+                    <i class="fas fa-archive"></i>
+                    <span>Archive</span>
+                </a>
+                <a href="#" class="sidebar-item" data-section="trash">
+                    <i class="fas fa-trash"></i>
+                    <span>Trash</span>
+                </a>
+            </nav>
+            
+            <section class="notes-section">
+                <div class="note-input-container">
+                    <input type="text" class="note-input" id="noteTitleInput" placeholder="Title">
+                    <textarea class="note-input" id="noteContentInput" placeholder="Take a note..." rows="1"></textarea>
+                    <div class="note-input-footer" id="noteInputFooter">
+                        <div class="note-actions">
+                            <div class="color-picker" id="colorPicker">
+                                <div class="color-option active" style="background-color: var(--note-yellow);" data-color="yellow"></div>
+                                <div class="color-option" style="background-color: var(--note-green);" data-color="green"></div>
+                                <div class="color-option" style="background-color: var(--note-blue);" data-color="blue"></div>
+                                <div class="color-option" style="background-color: var(--note-pink);" data-color="pink"></div>
+                                <div class="color-option" style="background-color: var(--note-purple);" data-color="purple"></div>
+                                <div class="color-option" style="background-color: var(--note-gray);" data-color="gray"></div>
+                            </div>
+                        </div>
+                        <button class="note-submit" id="addNoteBtn">Add Note</button>
+                    </div>
+                </div>
+                
+                <div class="notes-grid" id="notesContainer">
+                    <!-- Notes will be dynamically added here -->
+                </div>
+                
+                <div class="empty-state" id="emptyState">
+                    <i class="fas fa-sticky-note"></i>
+                    <h3>No notes yet</h3>
+                    <p>Create your first note by clicking above!</p>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Modal for editing notes -->
+        <div class="modal" id="editModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">Edit Note</div>
+                    <button class="modal-close" id="closeModalBtn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" class="modal-input title" id="editNoteTitle" placeholder="Title">
+                    <textarea class="modal-input" id="editNoteContent" placeholder="Note content" rows="10"></textarea>
+                    <div class="color-picker" id="modalColorPicker">
+                        <div class="color-option" style="background-color: var(--note-yellow);" data-color="yellow"></div>
+                        <div class="color-option" style="background-color: var(--note-green);" data-color="green"></div>
+                        <div class="color-option" style="background-color: var(--note-blue);" data-color="blue"></div>
+                        <div class="color-option" style="background-color: var(--note-pink);" data-color="pink"></div>
+                        <div class="color-option" style="background-color: var(--note-purple);" data-color="purple"></div>
+                        <div class="color-option" style="background-color: var(--note-gray);" data-color="gray"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="note-submit" id="deleteNoteBtn" style="background-color: #ff5252;">Delete</button>
+                    <button class="note-submit" id="saveEditBtn">Save</button>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Google Mann Keep</p>
+        </footer>
+    </div>
+
+    <script>
+        // DOM Elements
+        const notesContainer = document.getElementById('notesContainer');
+        const noteTitleInput = document.getElementById('noteTitleInput');
+        const noteContentInput = document.getElementById('noteContentInput');
+        const noteInputFooter = document.getElementById('noteInputFooter');
+        const addNoteBtn = document.getElementById('addNoteBtn');
+        const colorPicker = document.getElementById('colorPicker');
+        const searchInput = document.querySelector('.search-input');
+        const emptyState = document.getElementById('emptyState');
+        const editModal = document.getElementById('editModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const editNoteTitle = document.getElementById('editNoteTitle');
+        const editNoteContent = document.getElementById('editNoteContent');
+        const saveEditBtn = document.getElementById('saveEditBtn');
+        const deleteNoteBtn = document.getElementById('deleteNoteBtn');
+        const modalColorPicker = document.getElementById('modalColorPicker');
+        const refreshBtn = document.getElementById('refreshBtn');
+        const settingsBtn = document.getElementById('settingsBtn');
+        const sidebarItems = document.querySelectorAll('.sidebar-item');
+        
+        // State variables
+        let notes = JSON.parse(localStorage.getItem('keepCloneNotes')) || [];
+        let selectedColor = 'yellow';
+        let noteToEdit = null;
+        let currentSection = 'notes';
+        
+        // Color mapping
+        const colorMap = {
+            yellow: 'var(--note-yellow)',
+            green: 'var(--note-green)',
+            blue: 'var(--note-blue)',
+            pink: 'var(--note-pink)',
+            purple: 'var(--note-purple)',
+            gray: 'var(--note-gray)'
+        };
+        
+        // Initialize the app
+        function init() {
+            // Load notes from localStorage
+            loadNotes();
+            
+            // Show/hide note input footer
+            noteContentInput.addEventListener('focus', showNoteInputFooter);
+            noteTitleInput.addEventListener('focus', showNoteInputFooter);
+            
+            // Add note event
+            addNoteBtn.addEventListener('click', addNote);
+            
+            // Color picker events
+            setupColorPicker(colorPicker, true);
+            setupColorPicker(modalColorPicker, false);
+            
+            // Search functionality
+            searchInput.addEventListener('input', searchNotes);
+            
+            // Modal events
+            closeModalBtn.addEventListener('click', closeModal);
+            saveEditBtn.addEventListener('click', saveEditedNote);
+            deleteNoteBtn.addEventListener('click', deleteNoteFromModal);
+            
+            // Refresh button
+            refreshBtn.addEventListener('click', refreshNotes);
+            
+            // Settings button
+            settingsBtn.addEventListener('click', showSettings);
+            
+            // Sidebar navigation
+            sidebarItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const section = this.getAttribute('data-section');
+                    switchSection(section, this);
+                });
+            });
+            
+            // Allow pressing Enter to add note (Shift+Enter for new line)
+            noteContentInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    if (noteTitleInput.value.trim() || noteContentInput.value.trim()) {
+                        addNote();
+                    }
+                }
+            });
+            
+            // Auto-resize textarea
+            noteContentInput.addEventListener('input', autoResizeTextarea);
+            
+            // Close modal when clicking outside
+            editModal.addEventListener('click', function(e) {
+                if (e.target === editModal) {
+                    closeModal();
+                }
+            });
+            
+            // Add some sample notes if there are no notes
+            if (notes.length === 0) {
+                addSampleNotes();
+            }
+            
+            // Initial render
+            renderNotes();
+        }
+        
+        // Load notes from localStorage
+        function loadNotes() {
+            const savedNotes = localStorage.getItem('keepCloneNotes');
+            if (savedNotes) {
+                notes = JSON.parse(savedNotes);
+            }
+        }
+        
+        // Save notes to localStorage
+        function saveNotesToStorage() {
+            localStorage.setItem('keepCloneNotes', JSON.stringify(notes));
+        }
+        
+        // Show note input footer when focused
+        function showNoteInputFooter() {
+            noteInputFooter.classList.add('active');
+            document.querySelector('.note-input-container').style.boxShadow = '0 2px 5px rgba(0,0,0,0.2)';
+        }
+        
+        // Auto-resize textarea
+        function autoResizeTextarea() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        }
+        
+        // Setup color picker
+        function setupColorPicker(pickerElement, isMainPicker) {
+            const colorOptions = pickerElement.querySelectorAll('.color-option');
+            colorOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove active class from all options
+                    colorOptions.forEach(opt => opt.classList.remove('active'));
+                    
+                    // Add active class to clicked option
+                    this.classList.add('active');
+                    
+                    // Update selected color
+                    selectedColor = this.getAttribute('data-color');
+                    
+                    // If we're in the note input, update its background
+                    if (isMainPicker) {
+                        document.querySelector('.note-input-container').style.backgroundColor = colorMap[selectedColor];
+                    } else {
+                        // In modal, update modal background
+                        document.querySelector('.modal-content').style.backgroundColor = colorMap[selectedColor];
+                    }
+                });
+            });
+        }
+        
+        // Add a new note
+        function addNote() {
+            const title = noteTitleInput.value.trim();
+            const content = noteContentInput.value.trim();
+            
+            if (!title && !content) {
+                alert('Please add a title or content for your note.');
+                return;
+            }
+            
+            const newNote = {
+                id: Date.now(),
+                title: title,
+                content: content,
+                color: selectedColor,
+                date: new Date().toLocaleDateString('en-US', { 
+                    month: 'short', 
+                    day: 'numeric',
+                    year: 'numeric'
+                }),
+                pinned: false,
+                archived: false,
+                deleted: false
+            };
+            
+            notes.unshift(newNote); // Add to beginning of array
+            saveNotesToStorage();
+            renderNotes();
+            
+            // Reset form
+            resetNoteForm();
+        }
+        
+        // Reset note input form
+        function resetNoteForm() {
+            noteTitleInput.value = '';
+            noteContentInput.value = '';
+            noteContentInput.style.height = 'auto';
+            noteInputFooter.classList.remove('active');
+            document.querySelector('.note-input-container').style.backgroundColor = '';
+            document.querySelector('.note-input-container').style.boxShadow = '0 1px 3px rgba(0,0,0,0.2)';
+            
+            // Reset color to default
+            selectedColor = 'yellow';
+            const defaultColor = colorPicker.querySelector('.color-option[data-color="yellow"]');
+            colorPicker.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('active'));
+            defaultColor.classList.add('active');
+        }
+        
+        // Render notes to the UI
+        function renderNotes(filteredNotes = null) {
+            const notesToRender = filteredNotes || getCurrentSectionNotes();
+            
+            // Show empty state if no notes
+            if (notesToRender.length === 0) {
+                emptyState.style.display = 'block';
+                notesContainer.style.display = 'none';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            notesContainer.style.display = 'grid';
+            
+            // Clear container
+            notesContainer.innerHTML = '';
+            
+            // Render each note
+            notesToRender.forEach(note => {
+                const noteElement = document.createElement('div');
+                noteElement.className = 'note';
+                noteElement.style.backgroundColor = colorMap[note.color];
+                noteElement.setAttribute('data-id', note.id);
+                
+                noteElement.innerHTML = `
+                    ${note.title ? `<div class="note-title">${note.title}</div>` : ''}
+                    <div class="note-content">${note.content}</div>
+                    <div class="note-footer">
+                        <div class="note-date">${note.date}</div>
+                        <div class="note-actions-menu">
+                            <button class="note-action-btn edit-btn" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="note-action-btn delete-btn" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                // Add event listeners for note actions
+                const editBtn = noteElement.querySelector('.edit-btn');
+                const deleteBtn = noteElement.querySelector('.delete-btn');
+                
+                editBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openEditModal(note);
+                });
+                
+                deleteBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    deleteNote(note.id);
+                });
+                
+                // Clicking the note opens it for editing
+                noteElement.addEventListener('click', () => {
+                    openEditModal(note);
+                });
+                
+                notesContainer.appendChild(noteElement);
+            });
+        }
+        
+        // Get notes for current section
+        function getCurrentSectionNotes() {
+            switch(currentSection) {
+                case 'notes':
+                    return notes.filter(note => !note.archived && !note.deleted);
+                case 'archive':
+                    return notes.filter(note => note.archived && !note.deleted);
+                case 'trash':
+                    return notes.filter(note => note.deleted);
+                default:
+                    return notes.filter(note => !note.archived && !note.deleted);
+            }
+        }
+        
+        // Switch between sections
+        function switchSection(section, element) {
+            currentSection = section;
+            
+            // Update sidebar active item
+            sidebarItems.forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+            
+            // Render notes for the section
+            renderNotes();
+            
+            // Update note input visibility
+            if (section === 'trash' || section === 'archive') {
+                document.querySelector('.note-input-container').style.display = 'none';
+            } else {
+                document.querySelector('.note-input-container').style.display = 'block';
+            }
+        }
+        
+        // Open edit modal
+        function openEditModal(note) {
+            noteToEdit = note;
+            editNoteTitle.value = note.title || '';
+            editNoteContent.value = note.content || '';
+            
+            // Set modal background color
+            document.querySelector('.modal-content').style.backgroundColor = colorMap[note.color];
+            
+            // Set active color in modal
+            const colorOptions = modalColorPicker.querySelectorAll('.color-option');
+            colorOptions.forEach(opt => opt.classList.remove('active'));
+            const activeColorOption = modalColorPicker.querySelector(`.color-option[data-color="${note.color}"]`);
+            if (activeColorOption) {
+                activeColorOption.classList.add('active');
+                selectedColor = note.color;
+            }
+            
+            editModal.classList.add('active');
+        }
+        
+        // Close edit modal
+        function closeModal() {
+            editModal.classList.remove('active');
+            noteToEdit = null;
+            document.querySelector('.modal-content').style.backgroundColor = 'white';
+        }
+        
+        // Save edited note
+        function saveEditedNote() {
+            if (!noteToEdit) return;
+            
+            noteToEdit.title = editNoteTitle.value.trim();
+            noteToEdit.content = editNoteContent.value.trim();
+            noteToEdit.color = selectedColor;
+            noteToEdit.date = new Date().toLocaleDateString('en-US', { 
+                month: 'short', 
+                day: 'numeric',
+                year: 'numeric'
+            });
+            
+            saveNotesToStorage();
+            renderNotes();
+            closeModal();
+        }
+        
+        // Delete note from modal
+        function deleteNoteFromModal() {
+            if (!noteToEdit) return;
+            
+            if (confirm('Are you sure you want to delete this note?')) {
+                if (currentSection === 'trash') {
+                    // Permanent deletion
+                    notes = notes.filter(note => note.id !== noteToEdit.id);
+                } else {
+                    // Move to trash
+                    noteToEdit.deleted = true;
+                    noteToEdit.archived = false;
+                }
+                
+                saveNotesToStorage();
+                renderNotes();
+                closeModal();
+            }
+        }
+        
+        // Delete a note from list view
+        function deleteNote(id) {
+            if (confirm('Are you sure you want to delete this note?')) {
+                if (currentSection === 'trash') {
+                    // Permanent deletion
+                    notes = notes.filter(note => note.id !== id);
+                } else {
+                    // Move to trash
+                    const note = notes.find(note => note.id === id);
+                    if (note) {
+                        note.deleted = true;
+                        note.archived = false;
+                    }
+                }
+                
+                saveNotesToStorage();
+                renderNotes();
+            }
+        }
+        
+        // Search notes
+        function searchNotes() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            
+            if (!searchTerm) {
+                renderNotes();
+                return;
+            }
+            
+            const filteredNotes = getCurrentSectionNotes().filter(note => {
+                const title = note.title ? note.title.toLowerCase() : '';
+                const content = note.content ? note.content.toLowerCase() : '';
+                return title.includes(searchTerm) || content.includes(searchTerm);
+            });
+            
+            renderNotes(filteredNotes);
+        }
+        
+        // Refresh notes
+        function refreshNotes() {
+            loadNotes();
+            renderNotes();
+            searchInput.value = '';
+            
+            // Show refresh animation
+            refreshBtn.querySelector('i').style.transform = 'rotate(360deg)';
+            refreshBtn.querySelector('i').style.transition = 'transform 0.5s ease';
+            setTimeout(() => {
+                refreshBtn.querySelector('i').style.transform = 'rotate(0deg)';
+            }, 500);
+        }
+        
+        // Show settings (placeholder)
+        function showSettings() {
+            alert('Settings feature would be implemented in a full version. This includes theme changes, export options, etc.');
+        }
+        
+        // Add sample notes for first-time users
+        function addSampleNotes() {
+            const sampleNotes = [
+                {
+                    id: 1,
+                    title: 'Welcome to Mann Keep',
+                    content: 'This is a sample note. You can edit or delete it.\n\nTry creating your own notes!\nClick on any note to edit it.',
+                    color: 'yellow',
+                    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+                    pinned: false,
+                    archived: false,
+                    deleted: false
+                },
+                {
+                    id: 2,
+                    title: 'Shopping List',
+                    content: '- Milk\n- Eggs\n- Bread\n- Coffee\n- Fruits\n- Vegetables\n- Snacks',
+                    color: 'green',
+                    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+                    pinned: false,
+                    archived: false,
+                    deleted: false
+                },
+                {
+                    id: 3,
+                    title: 'Meeting Notes',
+                    content: 'Project discussion:\n1. Review timeline\n2. Assign tasks\n3. Set up next meeting\n4. Budget approval',
+                    color: 'blue',
+                    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+                    pinned: false,
+                    archived: false,
+                    deleted: false
+                },
+                {
+                    id: 4,
+                    title: 'Ideas',
+                    content: 'Creative ideas for the weekend:\n• Go hiking\n• Try a new recipe\n• Read a book\n• Call family\n• Watch a movie',
+                    color: 'pink',
+                    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+                    pinned: false,
+                    archived: false,
+                    deleted: false
+                },
+                {
+                    id: 5,
+                    title: 'Important Reminder',
+                    content: 'Don\'t forget:\n- Pay bills on Friday\n- Doctor appointment next Tuesday\n- Submit report by EOD',
+                    color: 'purple',
+                    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+                    pinned: false,
+                    archived: false,
+                    deleted: false
+                }
+            ];
+            
+            notes = sampleNotes;
+            saveNotesToStorage();
+        }
+        
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
